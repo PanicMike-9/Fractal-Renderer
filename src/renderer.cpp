@@ -43,15 +43,15 @@ Mandelbrot::Mandelbrot(int width, int height, int max_iteration, double zoom_fac
 
     // base fractal set view values
     /* seahorse valley MB- r: -0.75, i: 0.1 */
-    view.center_real = -0.5; // x axis(horizontal)
-    view.center_img = 0.0; // y axis(vertical)
+    view.center_real = -0.745; // x axis(horizontal)
+    view.center_img = 0.1; // y axis(vertical)
     view.real_span = 3.0 / zoom_factor;
 
     // set fractal type
-    curr_fractal_type = FractalType::julia_classic;
+    curr_fractal_type = FractalType::mandelbrot;
     
     // set fractal color palette
-    palette = get_palette(PaletteType::type1);
+    palette = get_palette(PaletteType::rainbow);
 }
 
 // render method
