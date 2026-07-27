@@ -16,7 +16,7 @@ void generate_frames()
     {
         if(std::cin >> width >> height >> max_iteration >> base_zoom >> total_frames &&
                 width > 0 && height > 0 && max_iteration > 0 && base_zoom > 0 && total_frames > 0 &&  
-                width <= 5120 && height <= 5120 && max_iteration <= 5000 && base_zoom <= 100 && total_frames <= 150)
+                width <= 5120 && height <= 5120 && max_iteration <= 5000 && total_frames <= 150)
         {
             break;
         }
@@ -26,7 +26,7 @@ void generate_frames()
                    << "** VALUES SHOULD BE **\n"
                    << "*  WIDTH/HEIGHT:   1-5120 \n"
                    << "*  MAX_ITERATION:  1-1500 \n"
-                   << "*  BASE_ZOOM:      1x-100x  \n"
+                   << "*  BASE_ZOOM:      1x-10000x  \n"
                    << "*  TOTAL_FRAMES:   1-150  \n";
         std::cout << "\nENTER WIDTH, HEIGHT, MAX_ITERATION, BASE_ZOOM && TOTAL_FRAMES IN ORDER: ";
     }
