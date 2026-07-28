@@ -1,15 +1,10 @@
-#include <iostream> 
 #include <fstream>
 #include <complex>
-#include <cmath>
-#include <vector>
-#include <string>
 #include "renderer.hpp"
 
 // global constexpr
-constexpr double PI  = 3.141592653589793;
-constexpr double TAU = 2.0 * PI;
-
+inline constexpr double PI  = 3.141592653589793;
+inline constexpr double TAU = 2.0 * PI;
 
 // palette switching
 Palette get_palette(PaletteType type)
@@ -51,26 +46,26 @@ Mandelbrot::Mandelbrot(int width, int height, int max_iteration, double zoom_fac
     curr_fractal_type = FractalType::mandelbrot;
     
     // set fractal color palette
-    palette = get_palette(PaletteType::rainbow);
+    palette = get_palette(PaletteType::sunset);
 }
 
 // render method
 void Mandelbrot::render_fractal()
 {
     // complex plane real values
-    double real_min = view.center_real - view.real_span/2;
-    double real_max = view.center_real + view.real_span/2;
+    const double real_min = view.center_real - view.real_span/2;
+    const double real_max = view.center_real + view.real_span/2;
 
-    double aspect_ratio = static_cast<double>(height) / static_cast<double>(width);
-    double img_span = view.real_span * aspect_ratio;
+    const double aspect_ratio = static_cast<double>(height) / static_cast<double>(width);
+    const double img_span = view.real_span * aspect_ratio;
 
     // complex plane imaginary values
-    double img_min = view.center_img - img_span / 2;
-    double img_max = view.center_img + img_span / 2;
+    const double img_min = view.center_img - img_span / 2;
+    const double img_max = view.center_img + img_span / 2;
 
-    for(int y = 0; y < height; ++y)
+    for (int y = 0; y < height; ++y)
     {
-        for(int x = 0; x < width; ++x)
+        for (int x = 0; x < width; ++x)
         {
             // map each pixel on the complex plane
             std::complex<double> c;
@@ -80,10 +75,10 @@ void Mandelbrot::render_fractal()
             double compute_real = (real_min + (real_max - real_min) * static_cast<double>(x) / width);
             double compute_img = (img_max - (img_max - img_min) * static_cast<double>(y) / height);
 
-            std::complex<double> pixel(compute_real, compute_img);
+            const std::complex<double> pixel(compute_real, compute_img);
 
             // switch fractal formula
-            switch(curr_fractal_type)
+            switch (curr_fractal_type)
             {
                 case FractalType::mandelbrot: 
                     c = pixel;
@@ -146,19 +141,19 @@ void Mandelbrot::render_fractal()
             // main formula loop
             while (std::abs(z) <= 2 && iterator < max_iteration)
             {
-                if(curr_fractal_type == FractalType::mandelbrot_p3) 
+                if (curr_fractal_type == FractalType::mandelbrot_p3) 
                 {
                     z = (z * z * z) + c;
                 }
-                else if(curr_fractal_type == FractalType::mandelbar)
+                else if (curr_fractal_type == FractalType::mandelbar)
                 {
                     z = std::conj(z * z) + c;
                 }
-                else if(curr_fractal_type == FractalType::mandelbrot_cos)
+                else if (curr_fractal_type == FractalType::mandelbrot_cos)
                 {
                     z = std::cos(z * z) + c;
                 }
-                else if(curr_fractal_type == FractalType::mandelbrot_sin)
+                else if (curr_fractal_type == FractalType::mandelbrot_sin)
                 {
                     z = std::sin(z * z) + c;
                 }
@@ -181,7 +176,7 @@ void Mandelbrot::render_gray_scale(const std::string& file_name)
 
     ofs << "P5\n" << width << ' ' << height << "\n255\n";
 
-    for(int i = 0; i < width * height; ++i)
+    for (int i = 0; i < width * height; ++i)
     {
         int iteration_num = image[i];
         unsigned char color = 
@@ -202,11 +197,11 @@ void Mandelbrot::render_color(const std::string& file_name)
     // convert division to multiplication
     double inv_max_iteration = 1.0 / max_iteration;
 
-    for(int i = 0; i < width * height; ++i)
+    for (int i = 0; i < width * height; ++i)
     {
         int iteration_num = image[i];
         unsigned char r, g, b;
-        if(iteration_num == max_iteration)
+        if (iteration_num == max_iteration)
         {
             // main set color black
             r = 1;
