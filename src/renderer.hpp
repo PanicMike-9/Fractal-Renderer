@@ -47,7 +47,7 @@ struct Palette
 // palette switching
 Palette get_palette(PaletteType type);
 
-// camera for the set(centers mandelbrot set)
+// camera for the set(center of the set)
 struct FractalView
 {
     double center_real; 
@@ -65,7 +65,7 @@ class Mandelbrot
         int height;
 
         // zoom factor
-        double zoom_factor{0.0};
+        double zoom_factor {0.0};
 
         // FractalView for julia set centering(mandelbrot is shifted to left)
         FractalView view;
