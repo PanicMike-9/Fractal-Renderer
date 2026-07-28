@@ -7,12 +7,17 @@
 // multiple images with different zoom values
 void generate_frames()
 {
-    int width, height, max_iteration, total_frames;
+    int width; 
+    int height; 
+    int max_iteration; 
+    int total_frames;
+
     double base_zoom;
+
     std::cout << "ENTER WIDTH, HEIGHT, MAX_ITERATION, BASE_ZOOM && TOTAL_FRAMES IN ORDER: ";
 
     // input validation
-    while(true)
+    while (true)
     {
         if(std::cin >> width >> height >> max_iteration >> base_zoom >> total_frames &&
                 width > 0 && height > 0 && max_iteration > 0 && base_zoom > 0 && total_frames > 0 &&  
@@ -31,13 +36,13 @@ void generate_frames()
         std::cout << "\nENTER WIDTH, HEIGHT, MAX_ITERATION, BASE_ZOOM && TOTAL_FRAMES IN ORDER: ";
     }
 
-    std::cout << "GENERATING FRAMES...\n";
+    std::cout << "Working... \n";
 
     auto start_anim = std::chrono::steady_clock::now();
 
-    for(int frame = 0; frame < total_frames; ++frame)
+    for (int frame = 0; frame < total_frames; ++frame)
     {
-        double zoom = base_zoom * exp(-0.05 * frame); // zoom by 5%
+        double zoom = base_zoom * exp(0.05 * frame); // zoom by 5%
 
         MB fractal(width, height, max_iteration, zoom);
 
