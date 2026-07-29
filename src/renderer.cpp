@@ -1,5 +1,6 @@
 #include <fstream>
 #include <complex>
+#include <omp.h> // multithreading
 #include "renderer.hpp"
 
 // global constexpr
@@ -63,6 +64,8 @@ void Mandelbrot::render_fractal()
     const double img_min = view.center_img - img_span / 2;
     const double img_max = view.center_img + img_span / 2;
 
+    // run parallel computing using omp
+    #pragma omp parallel for
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
