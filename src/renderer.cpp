@@ -65,7 +65,7 @@ void Mandelbrot::render_fractal()
     const double img_max = view.center_img + img_span / 2;
 
     // run parallel computing using omp
-    #pragma omp parallel for
+    #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
