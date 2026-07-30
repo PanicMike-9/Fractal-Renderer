@@ -38,29 +38,41 @@ void generate_frames()
 
     std::cout << "Working... \n";
 
-    auto start_anim = std::chrono::steady_clock::now();
+    long long total_render_ms {0};
+    long long total_write_ms {0};
 
+    auto start_anim = std::chrono::steady_clock::now();
     for (int frame = 0; frame < total_frames; ++frame)
     {
         double zoom = base_zoom * exp(0.05 * frame); // zoom by 5%
 
         MB fractal(width, height, max_iteration, zoom);
 
+        auto start_render = std::chrono::steady_clock::now();
         fractal.render_fractal();
+        auto end_render = std::chrono::steady_clock::now();
 
         // filename with index
         char filename[100];
         sprintf(filename, "frm_%04d.ppm", frame);
 
+        auto start_write = std::chrono::steady_clock::now();
         fractal.render_color(filename);
+        auto end_write = std::chrono::steady_clock::now();
+
+        total_render_ms += std::chrono::duration_cast<std::chrono::milliseconds>(end_render - start_render).count();
+        total_write_ms += std::chrono::duration_cast<std::chrono::milliseconds>(end_write - start_write).count();
+
     } 
 
     auto end_anim = std::chrono::steady_clock::now();
 
-    auto duration_anim = std::chrono::duration_cast<std::chrono::seconds>(end_anim - start_anim);
+    auto duration_anim = std::chrono::duration_cast<std::chrono::milliseconds>(end_anim - start_anim).count();
 
-    std::cout << "TOTAL ANIMATION RENDER DURATION: " << duration_anim.count() << "s \n";
+    std::cout << "Total Animation Time Elapsed: " << duration_anim << "ms \n"
+              << "Total Render Compute Time   : " << total_render_ms << "ms \n"
+              << "Total Write Time            : "  << total_write_ms << "ms \n";
 
-    std::cout << "FRAME GENERATION COMPLETED!\n";
+    std::cout << "Render Complete! \n";
 }
 
