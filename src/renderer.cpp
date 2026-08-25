@@ -32,7 +32,7 @@ Palette get_palette(PaletteType type)
 
 // explicit constructor
 Mandelbrot::Mandelbrot(int width, int height, int max_iteration, double zoom_factor)
-    : width{width}, height{height}, max_iteration{max_iteration}, zoom_factor{zoom_factor} 
+    : width{width}, height{height}, zoom_factor{zoom_factor}, max_iteration{max_iteration} 
 {
     // output image size
     image.resize(width * height);
@@ -64,7 +64,7 @@ void Mandelbrot::render_fractal()
     const double img_min = view.center_img - img_span / 2;
     const double img_max = view.center_img + img_span / 2;
 
-    // run parallel computing using omp
+    // performance increased but, likely over-threading(no fix yet)
     #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < height; ++y)
     {
