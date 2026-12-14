@@ -4,8 +4,8 @@
 #include "renderer.hpp"
 
 // global constexpr
-inline constexpr double PI  = 3.141592653589793;
-inline constexpr double TAU = 2.0 * PI;
+constexpr double PI  {3.141592653589793};
+constexpr double TAU {2.0 * PI};
 
 // palette switching
 Palette get_palette(PaletteType type)
@@ -40,8 +40,8 @@ Mandelbrot::Mandelbrot(int width, int height, int max_iteration, double zoom_fac
     // base fractal set view values
     /* seahorse valley MB- r: -0.75, i: 0.1 */
     view.center_real = -0.745; // x axis(horizontal)
-    view.center_img = 0.1; // y axis(vertical)
-    view.real_span = 3.0 / zoom_factor;
+    view.center_img  = 0.1; // y axis(vertical)
+    view.real_span   = 3.0 / zoom_factor;
 
     // set fractal type
     curr_fractal_type = FractalType::mandelbrot;
@@ -66,9 +66,9 @@ void Mandelbrot::render_fractal()
 
     // performance increased but, likely over-threading(no fix yet)
     //#pragma omp parallel for schedule(dynamic, 16)
-    for (int y = 0; y < height; ++y)
+    for (int y {}; y < height; ++y)
     {
-        for (int x = 0; x < width; ++x)
+        for (int x {}; x < width; ++x)
         {
             // map each pixel on the complex plane
             std::complex<double> c;
@@ -76,7 +76,7 @@ void Mandelbrot::render_fractal()
 
             // compute real and img values
             double compute_real = (real_min + (real_max - real_min) * static_cast<double>(x) / width);
-            double compute_img = (img_max - (img_max - img_min) * static_cast<double>(y) / height);
+            double compute_img  = (img_max - (img_max - img_min) * static_cast<double>(y) / height);
 
             const std::complex<double> pixel(compute_real, compute_img);
 
@@ -139,7 +139,7 @@ void Mandelbrot::render_fractal()
                 break;
             }
 
-            int iterator = 0;
+            int iterator {};
 
             // main formula loop
             while (std::abs(z) <= 2 && iterator < max_iteration)
@@ -182,8 +182,7 @@ void Mandelbrot::render_gray_scale(const std::string& file_name)
     for (int i = 0; i < width * height; ++i)
     {
         int iteration_num = image[i];
-        unsigned char color = 
-            static_cast<unsigned char>(255 * iteration_num / max_iteration);
+        unsigned char color = static_cast<unsigned char>(255 * iteration_num / max_iteration);
         ofs << color;
     }
 

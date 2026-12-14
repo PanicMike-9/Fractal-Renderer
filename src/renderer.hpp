@@ -71,8 +71,8 @@ class Mandelbrot
         FractalView view;
 
         // complex plane real values
-        double real_min = view.center_real - view.real_span/2;
-        double real_max = view.center_real + view.real_span/2;
+        double real_min = view.center_real - view.real_span / 2;
+        double real_max = view.center_real + view.real_span / 2;
 
         double aspect_ratio = static_cast<double>(height) / static_cast<double>(width);
         double img_span = view.real_span * aspect_ratio;
@@ -95,13 +95,3 @@ class Mandelbrot
         void render_gray_scale(const std::string& file_name);
         void render_color(const std::string& file_name);
 };
-        /*
-         * Todo *
-         * Add function to create multiple formulas ✅
-         * add time bench mark using chrono ✅
-         * fix the aspect ratio problem(the stretch) ✅ 
-         * add zoom logic ✅
-         * add a struct Palette✅
-         * add a enum class PaletteType✅
-         * add input validation✅
-         */
