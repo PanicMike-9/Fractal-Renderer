@@ -1,6 +1,6 @@
 #include <fstream>
 #include <complex>
-#include <omp.h> // multithreading
+//#include <omp.h> // multithreading
 #include "renderer.hpp"
 
 // global constexpr
@@ -65,7 +65,7 @@ void Mandelbrot::render_fractal()
     const double img_max = view.center_img + img_span / 2;
 
     // performance increased but, likely over-threading(no fix yet)
-    #pragma omp parallel for schedule(dynamic, 16)
+    //#pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
@@ -216,9 +216,9 @@ void Mandelbrot::render_color(const std::string& file_name)
             double t = iteration_num * inv_max_iteration;
 
             // color palette smoothening using std::cos()
-            r = (int)(255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.r_phase))));
-            g = (int)(255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.g_phase))));
-            b = (int)(255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.b_phase))));
+            r = static_cast<int>((255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.r_phase)))));
+            g = static_cast<int>((255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.g_phase)))));
+            b = static_cast<int>((255 * (0.5 + 0.5 * std::cos(TAU * (t + palette.b_phase)))));
         }
 
         ofs.write(reinterpret_cast<char*>(&r), 1);
