@@ -30,8 +30,7 @@ void generate_frames()
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-        std::println("** INVALID INPUT! **\n");
-        std::println("** VALUES SHOULD BE **\n");
+        std::println("** INVALID INPUT! **\n**VALUES SHOULD BE **\n");
         std::println("*  WIDTH/HEIGHT:   1-5120 \n *  MAX_ITERATION:  1-1500 \n *  BASE_ZOOM:      1x-10000x  \n *  TOTAL_FRAMES:   1-150  \n");
         std::println("\nENTER WIDTH, HEIGHT, MAX_ITERATION, BASE_ZOOM && TOTAL_FRAMES IN ORDER: ");
     }
