@@ -39,9 +39,9 @@ enum class PaletteType
 // palette phases struct
 struct Palette
 {
-    double r_phase;
-    double g_phase;
-    double b_phase;
+    double r_phase {};
+    double g_phase {};
+    double b_phase {};
 };
 
 // palette switching
@@ -65,7 +65,7 @@ class Mandelbrot
         int height;
 
         // zoom factor
-        double zoom_factor {0.0};
+        double zoom_factor {};
 
         // FractalView for julia set centering(mandelbrot is shifted to left)
         FractalView view;

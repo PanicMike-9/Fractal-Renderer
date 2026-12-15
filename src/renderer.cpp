@@ -202,7 +202,9 @@ void Mandelbrot::render_color(const std::string& file_name)
     for (int i = 0; i < width * height; ++i)
     {
         int iteration_num = image[i];
+
         unsigned char r, g, b;
+
         if (iteration_num == max_iteration)
         {
             // main set color black
